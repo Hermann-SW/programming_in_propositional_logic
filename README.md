@@ -1,12 +1,10 @@
 [initial antigravity prompt](initial_antigravity_prompt.txt)  
 
-Sample output of example from below:  
+Sample output of example from below ([examples/planarity.sat](examples/planarity.sat) and [examples/graphs/K5_minus_14.gw](examples/graphs/K5_minus_14.gw)):  
 ```
-hermann@8840hs:~/programming_in_propositional_logic$ python3 sat_solve.py examples/planarity.sat -i examples/graphs/K5_minus_14.gw --horvert
+hermann@8840hs:~/programming_in_propositional_logic$ python3 sat_solve.py examples/planarity.sat -i examples/graphs/K5_minus_14.gw --horvert -q
 Compiled 'planarity': 109 user vars + 30 internal vars = 139 vars, 1789 clauses (amo=auto, 0.029s)
 Result: SAT (solver=builtin, 0.005s)
-True variables:
-  pos[1,4], pos[2,1], pos[3,5], pos[4,3], pos[5,2], grid[1,1], grid[2,1], grid[3,1], grid[4,1], grid[5,1], grid[6,1], grid[3,2], grid[4,2], grid[5,2], grid[2,3], grid[3,3], grid[5,4], grid[6,4], grid[1,5], grid[2,5], grid[3,5], grid[4,5], grid[5,5], grid[6,5], ecol[{1,2},6], ecol[{1,3},6], ecol[{1,5},5], ecol[{2,3},1], ecol[{2,4},2], ecol[{2,5},5], ecol[{3,4},3], ecol[{3,5},4], ecol[{4,5},3]
 
 Horvert planar representation:
          1  2  3  4  5  6
@@ -25,7 +23,7 @@ hermann@8840hs:~/programming_in_propositional_logic$
 
 # Programming in Propositional Logic (`pipl`)
 
-A `.sat` specification compiler and multi-backend SAT/ILP solver implementing the reductions and techniques from Hermann Stamm-Wilbrandt's technical report **IAI-TR-93-3**, *"Programming in Propositional Logic or Reductions: Back to the Roots (Satisfiability)"*.
+A `.sat` specification compiler and multi-backend SAT/ILP solver implementing the reductions and techniques from Hermann Stamm-Wilbrandt's technical report [IAI-TR-93-3.pdf](IAI-TR-93-3.pdf), *"Programming in Propositional Logic or Reductions: Back to the Roots (Satisfiability)"*.
 
 ## Features
 
