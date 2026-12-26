@@ -23,7 +23,7 @@ hermann@8840hs:~/programming_in_propositional_logic$
 
 # Programming in Propositional Logic (`pipl`)
 
-A `.sat` specification compiler and multi-backend SAT/ILP solver implementing the reductions and techniques from Hermann Stamm-Wilbrandt's technical report [IAI-TR-93-3.pdf](IAI-TR-93-3.pdf), *"Programming in Propositional Logic or Reductions: Back to the Roots (Satisfiability)"*.
+A `.sat` specification compiler and multi-backend SAT/ILP solver implementing the reductions and techniques from Hermann Stamm-Wilbrandt's technical report [IAI-TR-93-3.ps.pdf](https://raw.githubusercontent.com/Hermann-SW/programming_in_propositional_logic/main/IAI-TR-93-3.ps.pdf), *"Programming in Propositional Logic or Reductions: Back to the Roots (Satisfiability)"*.
 
 ## Features
 
