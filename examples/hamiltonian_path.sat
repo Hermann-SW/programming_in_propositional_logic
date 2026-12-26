@@ -1,0 +1,16 @@
+# 4.2.15 [GT39] HAMILTONIAN PATH / SAT (IAI-TR-93-3, p. 12)
+# Input: Graph G = (V, E)
+# Question: Does G have a Hamiltonian path?
+
+problem hamiltonian_path;
+
+let n = |V|;
+
+AND (i in 1..n)
+    exactly_one { pos[v, i] | v in V };
+
+AND (v in V)
+    exactly_one { pos[v, i] | i in 1..n };
+
+AND (i in 1..(n - 1), v in V)
+    pos[v, i] => at_least_one { pos[w, i + 1] | w in N(v) };

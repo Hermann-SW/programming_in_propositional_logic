@@ -1,0 +1,16 @@
+# 4.1.1 SHORTEST PATH / SAT (IAI-TR-93-3, p. 4)
+# Input: Graph G = (V, E), params s, t in V, K > 0
+# Question: Is there a path of length <= K between s and t?
+
+problem shortest_path;
+param s;
+param t;
+param K;
+
+AND (i in 2..K, v in V)
+    reach[v, i] => at_least_one { reach[w, i - 1] | w in N(v) };
+
+at_least_one { reach[t, i] | i in 1..K };
+
+AND (v in V \ N(s))
+    not reach[v, 1];

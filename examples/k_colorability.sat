@@ -1,0 +1,14 @@
+# 4.2.5 [GT4] GRAPH K-COLORABILITY / SAT (IAI-TR-93-3, p. 8)
+# Input: Graph G = (V, E), positive integer K <= |V|
+# Question: Is G K-colorable?
+
+problem k_colorability;
+param K = 3;
+
+# Every vertex receives exactly one color in 1..K
+AND (v in V)
+    exactly_one { color[v, i] | i in 1..K };
+
+# Adjacent vertices cannot share the same color
+AND ({u, v} in E, i in 1..K)
+    at_most_one { color[u, i], color[v, i] };

@@ -1,0 +1,14 @@
+# 4.2.1 [GT1] VERTEX COVER / SAT (IAI-TR-93-3, p. 7)
+# Input: Graph G = (V, E), positive integer K <= |V|
+# Question: Is there a vertex cover of size <= K?
+
+problem vertex_cover;
+param K;
+
+# At most one vertex in each slot 1..K
+AND (i in 1..K)
+    at_most_one { pick[v, i] | v in V };
+
+# Every edge {u, v} is covered by at least one chosen vertex
+AND ({u, v} in E)
+    at_least_one { pick[u, i], pick[v, i] | i in 1..K };

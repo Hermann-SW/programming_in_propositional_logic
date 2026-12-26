@@ -1,0 +1,33 @@
+# 4.1.3 OUTERPLANARITY / SAT (IAI-TR-93-3, p. 6 Remark)
+# Input: Undirected graph G = (V, E)
+# Question: Is G outerplanar (every vertex touches the outer face, i.e., left or right border)?
+
+problem outerplanarity;
+
+let n = |V|;
+let W = max(1, 2 * n - 4);
+
+AND (v in V)
+    exactly_one { pos[v, i] | i in 1..n };
+
+AND (i in 1..n)
+    exactly_one { pos[v, i] | v in V };
+
+AND (y in 1..n, x in 1..(W - 1), z in (x + 1)..W)
+    (grid[x, y] and not grid[x + 1, y]) => not grid[z, y];
+
+AND (e in E)
+    at_least_one { ecol[e, x] | x in 1..W };
+
+AND ({u, v} as e in E, i in 1..n, x in 1..W)
+    (pos[u, i] and ecol[e, x]) => grid[x, i];
+
+AND ({u, v} as e in E, j in 1..n, x in 1..W)
+    (pos[v, j] and ecol[e, x]) => grid[x, j];
+
+AND ({u, v} as e in E, i in 1..n, j in 1..n where i != j, x in 1..W, k in (min(i, j) + 1)..(max(i, j) - 1))
+    (pos[u, i] and pos[v, j] and ecol[e, x]) => not grid[x, k];
+
+# Outerplanarity condition: every vertex segment touches column 1 or column W
+AND (y in 1..n)
+    at_least_one { grid[1, y], grid[W, y] };

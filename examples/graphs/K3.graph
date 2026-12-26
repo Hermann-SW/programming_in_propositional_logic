@@ -1,0 +1,6 @@
+# K3 triangle in simple edge-list format
+undirected
+vertices 3
+1 2
+2 3
+1 3

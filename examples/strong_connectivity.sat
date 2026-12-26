@@ -1,0 +1,26 @@
+# 4.1.4 STRONG CONNECTIVITY / SAT (IAI-TR-93-3, p. 6)
+# Input: Directed graph G = (V, A)
+# Question: Is G strongly connected?
+
+problem strong_connectivity;
+param v0 = 1;
+
+let n = |V|;
+
+# Base vertex v0 at stage 0
+reach[0, v0];
+none { reach[0, v] | v in V \ {v0} };
+
+# Forward reachability (all vertices are descendants of v0)
+AND (v in V)
+    at_least_one { reach[i, v] | i in 0..(n - 1) };
+
+AND (i in 1..(n - 1), v in V)
+    reach[i, v] => at_least_one { reach[j, w] | j in 0..(i - 1), w in N_in(v) };
+
+# Backward reachability (all vertices are ascendants of v0)
+AND (v in V)
+    at_least_one { reach[i, v] | i in -(n - 1)..0 };
+
+AND (i in -(n - 1)..-1, v in V)
+    reach[i, v] => at_least_one { reach[j, w] | j in (i + 1)..0, w in N_out(v) };

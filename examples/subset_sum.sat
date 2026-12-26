@@ -1,0 +1,43 @@
+# 5.2.1 [SP13] SUBSET SUM / SAT (IAI-TR-93-3, p. 17)
+# Input: JSON with array A = [a_1, ..., a_n] and target integer B
+# Question: Does a subset A' of A sum to B?
+
+problem subset_sum;
+param B;
+show pick;
+
+let n = |A|;
+let m = bitlen(B);   # ceil(log2(B + 1))
+
+# Place binary representation of each A[i] into a[i, j]
+AND (i in 1..n, j in 0..(m - 1) where bit(A[i], j) == 0)
+    not a[i, j];
+
+AND (i in 1..n, j in 0..(m - 1) where bit(A[i], j) == 1)
+    a[i, j];
+
+# Place binary representation of B into s[0, j]
+AND (j in 0..(m - 1) where bit(B, j) == 0)
+    not s[0, j];
+
+AND (j in 0..(m - 1) where bit(B, j) == 1)
+    s[0, j];
+
+# Also forbid picking any element A[i] > B (whose higher bits exceed m)
+AND (i in 1..n where A[i] > B)
+    not pick[i];
+
+# Bitwise subtraction: s[i] = s[i-1] - pick[i] * a[i]
+AND (i in 1..n, j in 0..(m - 1))
+    (pick[i] and a[i, j]) <=> (((s[i - 1, j] or not c[i, j]) and (not s[i - 1, j] or c[i, j])) <=> s[i, j]);
+
+AND (i in 1..n, j in 0..(m - 1))
+    not s[i - 1, j] => ((c[i, j] or (a[i, j] and pick[i])) <=> c[i, j + 1]);
+
+AND (i in 1..n, j in 0..(m - 1))
+    s[i - 1, j] => ((c[i, j] and (a[i, j] and pick[i])) <=> c[i, j + 1]);
+
+# No borrow-in, no underflow, final sum == 0
+none { c[i, m] | i in 1..n };
+none { c[i, 0] | i in 1..n };
+none { s[n, j] | j in 0..(m - 1) };

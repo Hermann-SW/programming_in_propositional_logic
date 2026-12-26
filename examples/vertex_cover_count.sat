@@ -1,0 +1,35 @@
+# 5.1.1 [GT1] VERTEX COVER / SAT using binary counting (IAI-TR-93-3, p. 15)
+# Uses O(|V| log K) variables and O(|E| + |V| log K) clauses!
+# Input: Graph G = (V, E), positive integer K <= |V|
+
+problem vertex_cover_count;
+param K;
+show sel;
+
+let n = |V|;
+let m = bitlen(K);   # ceil(log2(K + 1))
+
+# Link readable selector sel[v] <=> c[v, 0]
+AND (v in V)
+    sel[v] <=> c[v, 0];
+
+# Initial counter a[0, *] = K in binary
+AND (j in 0..(m - 1) where bit(K, j) == 0)
+    not a[0, j];
+
+AND (j in 0..(m - 1) where bit(K, j) == 1)
+    a[0, j];
+
+# Binary decrementer across vertices i = 1..n
+AND (i in 1..n, j in 0..(m - 1))
+    (not a[i - 1, j] and c[i, j]) <=> c[i, j + 1];
+
+AND (i in 1..n, j in 0..(m - 1))
+    ((a[i - 1, j] and not c[i, j]) or (not a[i - 1, j] and c[i, j])) <=> a[i, j];
+
+# No borrow-out (underflow) => at most K vertices chosen
+none { c[i, m] | i in 1..n };
+
+# Every edge {u, v} must be covered
+AND ({u, v} in E)
+    at_least_one { c[u, 0], c[v, 0] };
