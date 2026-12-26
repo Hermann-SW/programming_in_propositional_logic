@@ -1,4 +1,4 @@
-[initial antigravity prompt](initial_antigravity_prompt.txt)  
+[initial antigravity prompt](initial_antigravity_prompt.txt) took 11min to process and created 31 files.  
 
 Sample output of example from below ([examples/planarity.sat](examples/planarity.sat) and [examples/graphs/K5_minus_14.gw](examples/graphs/K5_minus_14.gw)):  
 ```
