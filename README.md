@@ -1,6 +1,25 @@
 [initial antigravity prompt](initial_antigravity_prompt.txt) took 11min to process and created 31 files.  
 
-Sample output of example from below ([examples/planarity_highlevel.sat](examples/planarity_highlevel.sat) and [examples/graphs/K5_minus_14.gw](examples/graphs/K5_minus_14.gw)):  
+Sample output of example from below ...  
+```
+$ python3 sat_solve.py examples/planarity_highlevel.sat -i examples/graphs/K5_minus_14.gw --horvert -q
+Compiled 'planarity_highlevel': 55 user vars + 150 internal vars = 205 vars, 700 clauses (amo=auto, 0.021s)
+Result: SAT (solver=builtin, 0.005s)
+
+Horvert planar representation:
+         1  2  3  4  5  6
+L5 ( 5): ┬━━┬━━━━━┬━━┬━━━
+         │  │     │  │
+L4 ( 4): │  │     │  ┼━━┬
+         │  │     │  │  │
+L3 ( 1): │  ┼━━┬  │  │  │
+         │  │  │  │  │  │
+L2 ( 3): │  │  ┼━━┴━━┴  │
+         │  │  │        │
+L1 ( 2): ┴━━┴━━┴━━━━━━━━┴
+$
+```
+... ([examples/planarity_highlevel.sat](examples/planarity_highlevel.sat) and [examples/graphs/K5_minus_14.gw](examples/graphs/K5_minus_14.gw)):  
 <img width="828" height="581" alt="image" src="https://github.com/user-attachments/assets/33290299-788a-4b32-b86f-32142bc5812f" />
 
 
