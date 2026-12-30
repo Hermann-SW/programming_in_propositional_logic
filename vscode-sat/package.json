@@ -1,0 +1,35 @@
+{
+  "name": "pipl-sat",
+  "displayName": "PIPL Propositional Logic (.sat)",
+  "description": "Syntax highlighting and language support for Programming in Propositional Logic (.sat) files (IAI-TR-93-3).",
+  "version": "0.1.0",
+  "publisher": "pipl",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "pipl-sat",
+        "aliases": [
+          "PIPL SAT",
+          "sat"
+        ],
+        "extensions": [
+          ".sat"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pipl-sat",
+        "scopeName": "source.pipl-sat",
+        "path": "./syntaxes/sat.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PIPL SAT",
+  "scopeName": "source.pipl-sat",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#declarations" },
+    { "include": "#quantifiers" },
+    { "include": "#aggregates" },
+    { "include": "#keywords" },
+    { "include": "#booleans" },
+    { "include": "#builtins" },
+    { "include": "#graph-sets" },
+    { "include": "#propvars" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.pipl-sat",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.pipl-sat",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.pipl-sat",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.pipl-sat",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.pipl-sat",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "storage.type.pipl-sat",
+          "match": "\\b(problem|param|let|show)\\b"
+        }
+      ]
+    },
+    "quantifiers": {
+      "patterns": [
+        {
+          "name": "keyword.control.quantifier.pipl-sat",
+          "match": "\\b(AND|OR|forall|exists)\\b"
+        }
+      ]
+    },
+    "aggregates": {
+      "patterns": [
+        {
+          "name": "entity.name.function.aggregate.pipl-sat",
+          "match": "\\b(at_most_one|at_least_one|exactly_one|none|all)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.operator.logical.pipl-sat",
+          "match": "\\b(and|or|not|xor)\\b"
+        },
+        {
+          "name": "keyword.control.clause.pipl-sat",
+          "match": "\\b(in|as|where|union|intersect|diff)\\b"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.pipl-sat",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.pipl-sat",
+          "match": "\\b(min|max|abs|bitlen|ceil_log2|bit|len|N|N_in|N_out|inc|adj_edges|cycles|edge|arc)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "graph-sets": {
+      "patterns": [
+        {
+          "name": "support.type.graph.pipl-sat",
+          "match": "\\b(V|E|A|B|S|C|v0|triangles)\\b"
+        }
+      ]
+    },
+    "propvars": {
+      "patterns": [
+        {
+          "name": "variable.other.propvar.pipl-sat",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b(?=\\s*\\[)"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.integer.pipl-sat",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.implication.pipl-sat",
+          "match": "<=>|<->|=>|->"
+        },
+        {
+          "name": "keyword.operator.range.pipl-sat",
+          "match": "\\.\\."
+        },
+        {
+          "name": "keyword.operator.comparison.pipl-sat",
+          "match": "==|!=|<=|>=|<|>|/\\\\|\\\\/|\\\\|[+\\-*/%!~&^]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.pipl-sat",
+          "match": "[;|,]"
+        }
+      ]
+    }
+  }
+}

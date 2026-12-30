@@ -140,6 +140,33 @@ python3 sat_solve.py examples/planarity.sat -i examples/graphs/K4.gw --no-solve 
 | Edge/Arc Patterns | `{u, v} in E`, `{u, v} as e in E`, `(u, v) in A`, `(u, v) as a in A` |
 | Set & Math Ops | `a..b`, `\|S\|`, `S1 union S2`, `S1 intersect S2`, `S1 \ S2`, `min`, `max`, `abs`, `bitlen(K)`, `ceil_log2(x)`, `bit(x, j)` |
 
+## Antigravity IDE / VS Code Syntax Highlighting
+
+A TextMate grammar extension for `.sat` files (highlighting keywords, quantifiers, Chapter 2 aggregates, operators, built-ins, variable names, and `#` comments, plus `Ctrl+/` comment toggling and bracket matching) is provided in `vscode-sat/`, along with a pre-built `.vsix` package (`vscode-sat/pipl-sat-0.1.0.vsix`).
+
+**Option 1 — Install from VSIX in the UI (recommended):**
+
+1. Open the Extensions view (`Ctrl+Shift+X` on Linux/Windows, `Cmd+Shift+X` on macOS).
+2. Click the **`...`** (Views and More Actions) menu in the top-right of the Extensions panel.
+3. Select **Install from VSIX...** and pick `vscode-sat/pipl-sat-0.1.0.vsix`.
+4. Reload the window if prompted (`Ctrl+Shift+P` → **Developer: Reload Window**).
+
+**Option 2 — Install from the command line:**
+
+```bash
+# Antigravity IDE
+antigravity --install-extension vscode-sat/pipl-sat-0.1.0.vsix
+
+# Or VS Code
+code --install-extension vscode-sat/pipl-sat-0.1.0.vsix
+```
+
+**Option 3 — Rebuild the `.vsix` after editing the grammar (no npm/vsce required):**
+
+```bash
+python3 vscode-sat/build_vsix.py
+```
+
 ## Vim Syntax Highlighting
 
 Vim filetype detection and syntax files for `.sat` are provided in `vim/ftdetect/sat.vim` and `vim/syntax/sat.vim`.
