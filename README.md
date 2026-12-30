@@ -138,6 +138,27 @@ python3 sat_solve.py examples/planarity.sat -i examples/graphs/K4.gw --no-solve 
 | Edge/Arc Patterns | `{u, v} in E`, `{u, v} as e in E`, `(u, v) in A`, `(u, v) as a in A` |
 | Set & Math Ops | `a..b`, `\|S\|`, `S1 union S2`, `S1 intersect S2`, `S1 \ S2`, `min`, `max`, `abs`, `bitlen(K)`, `ceil_log2(x)`, `bit(x, j)` |
 
+## Vim Syntax Highlighting
+
+Vim filetype detection and syntax files for `.sat` are provided in `vim/ftdetect/sat.vim` and `vim/syntax/sat.vim`.
+
+Install via copy into `~/.vim`:
+
+```bash
+mkdir -p ~/.vim/ftdetect ~/.vim/syntax
+cp vim/ftdetect/sat.vim ~/.vim/ftdetect/
+cp vim/syntax/sat.vim ~/.vim/syntax/
+```
+
+Or install as a Vim 8+/9+ native package (symlinked directly to this repo):
+
+```bash
+mkdir -p ~/.vim/pack/pipl/start
+ln -s "$(pwd)/vim" ~/.vim/pack/pipl/start/pipl-sat
+```
+
+Ensure `syntax on` and `filetype plugin indent on` (or `filetype on`) are enabled in `~/.vimrc`.
+
 ## Running Tests
 
 ```bash
