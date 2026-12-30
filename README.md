@@ -20,7 +20,7 @@ L1 ( 2): ┴━━┴━━┴━━━━━━━━┴
 $
 ```
 ... ([examples/planarity_highlevel.sat](examples/planarity_highlevel.sat) and [examples/graphs/K5_minus_14.gw](examples/graphs/K5_minus_14.gw)):  
-<img width="828" height="581" alt="image" src="https://github.com/user-attachments/assets/33290299-788a-4b32-b86f-32142bc5812f" />
+<img width="990" height="670" alt="image" src="https://github.com/user-attachments/assets/77f7eb9a-3ed9-4f39-98f8-1633dd2419d5" />
 
 
 # Programming in Propositional Logic (`pipl`)
