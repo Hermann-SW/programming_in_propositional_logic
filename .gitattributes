@@ -1,0 +1,5 @@
+# Closest built-in GitHub Linguist language for PIPL .sat files
+# (highlights # comments, let, and/or/not/xor, in, as, .., true/false)
+*.sat linguist-language=Nim
+# Keep .sat files from appearing as Nim in GitHub's repository language bar
+*.sat linguist-detectable=false
