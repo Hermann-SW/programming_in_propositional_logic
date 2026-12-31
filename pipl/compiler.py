@@ -252,6 +252,14 @@ def _bit(x: int, j: int) -> int:
     return (int(x) >> int(j)) & 1
 
 
+def _binary(x: int) -> list[int]:
+    """PARI/GP-compatible binary(x): MSB-first list of binary digits ([] for 0)."""
+    n = abs(int(x))
+    if n == 0:
+        return []
+    return [int(ch) for ch in bin(n)[2:]]
+
+
 def _fmt_val(v: Any) -> str:
     if isinstance(v, (Edge, Arc)):
         return str(v)
@@ -549,6 +557,8 @@ class Compiler:
             return _ceil_log2(args[0])
         if name == "bit":
             return _bit(args[0], args[1])
+        if name == "binary":
+            return _binary(args[0])
         if name == "len":
             return len(args[0])
         if name == "N":

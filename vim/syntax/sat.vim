@@ -32,7 +32,7 @@ syn keyword satKeyword   in as where union intersect diff
 syn keyword satBoolean   true false
 
 " Built-in functions
-syn keyword satBuiltin   min max abs bitlen ceil_log2 bit len
+syn keyword satBuiltin   min max abs bitlen ceil_log2 bit binary len
 syn keyword satBuiltin   N N_in N_out inc adj_edges cycles edge arc
 
 " Built-in graph / instance symbols

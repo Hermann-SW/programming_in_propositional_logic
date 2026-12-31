@@ -17,6 +17,25 @@ from pipl.parser import ParseError, parse_sat
 from pipl.solvers import available_solvers, solve_cnf
 
 
+def _decode_bit_arrays(sol: dict[str, bool]) -> dict[str, int]:
+    """Decode 0-indexed 1D bit-array variable families (e.g. p[0], p[1], ...) into ints."""
+    bits_by_family: dict[str, dict[int, bool]] = {}
+    for name, val in sol.items():
+        m = re.fullmatch(r"([A-Za-z_]\w*)\[(\d+)\]", name)
+        if m:
+            fam, idx = m.group(1), int(m.group(2))
+            bits_by_family.setdefault(fam, {})[idx] = val
+    decoded: dict[str, int] = {}
+    for fam, bmap in bits_by_family.items():
+        if 0 in bmap:
+            total = 0
+            for idx, b in bmap.items():
+                if b:
+                    total |= 1 << idx
+            decoded[fam] = total
+    return decoded
+
+
 def _parse_param_arg(spec: str) -> tuple[str, Any]:
     if "=" not in spec:
         raise argparse.ArgumentTypeError(f"Parameter must have form NAME=VALUE, got {spec!r}")
@@ -96,6 +115,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--horvert",
         action="store_true",
         help="Render ASCII horvert embedding for 4.1.3 Planarity / Outerplanarity solutions",
+    )
+    p.add_argument(
+        "--decode-bits",
+        action="store_true",
+        help="Decode 0-indexed binary bit-array variables (e.g. p[0..k], q[0..k]) as integers",
     )
     p.add_argument(
         "--emit-dimacs",
@@ -232,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
         suffix = f", {len(res.solutions)} solution(s)" + ("" if res.complete else " [limit reached]")
     print(f"Result: SAT (solver={res.solver_name}{suffix}, {res.solve_time:.3f}s)")
 
-    if not args.quiet or args.horvert:
+    if not args.quiet or args.horvert or args.decode_bits:
         for idx, sol in enumerate(res.solutions, 1):
             if all_sols:
                 print(f"\n--- Solution #{idx} ---")
@@ -243,6 +267,12 @@ def main(argv: list[str] | None = None) -> int:
                     items = [k for k, v in sol.items() if v]
                 print("True variables:" if not args.show_false else "Assignment:")
                 print("  " + (", ".join(items) if items else "(none)"))
+
+            if args.decode_bits:
+                decoded = _decode_bit_arrays(sol)
+                if decoded:
+                    parts = [f"{fam} = {val} (0b{val:b})" for fam, val in decoded.items()]
+                    print("Decoded integers: " + ", ".join(parts))
 
             if args.horvert:
                 diagram = render_horvert(sol, graph=instance.graph)

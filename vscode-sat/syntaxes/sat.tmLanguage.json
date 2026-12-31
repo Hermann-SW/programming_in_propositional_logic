@@ -100,7 +100,7 @@
       "patterns": [
         {
           "name": "support.function.builtin.pipl-sat",
-          "match": "\\b(min|max|abs|bitlen|ceil_log2|bit|len|N|N_in|N_out|inc|adj_edges|cycles|edge|arc)\\b(?=\\s*\\()"
+          "match": "\\b(min|max|abs|bitlen|ceil_log2|bit|binary|len|N|N_in|N_out|inc|adj_edges|cycles|edge|arc)\\b(?=\\s*\\()"
         }
       ]
     },

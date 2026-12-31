@@ -1,0 +1,73 @@
+# Integer Factorization / SAT (Chapter 5.2 binary multiplication)
+# Input: integer parameter N >= 2 (pass via -P N=143, or in JSON as {"N": 143})
+# Question: Are there integers 2 <= p <= q < N such that p * q = N?
+#
+# Uses PARI/GP-compatible binary(N) (MSB-first bit vector, 1-indexed) to
+# convert N directly into bits inside PIPL (bitlen(N) / bit(N, k) also work).
+
+problem factorize;
+param N;
+show p, q;
+
+# Convert N to MSB-first bit vector nb[1..m] (nb[1] = MSB, nb[m] = LSB)
+let nb = binary(N);
+let m  = |nb|;
+let mp = (m + 1) // 2;   # p <= sqrt(N) fits in ceil(m / 2) bits
+let mq = m - 1;          # q <= N / 2   fits in m - 1 bits
+
+# 1. Nontrivial factors: p >= 2 and q >= 2 (at least one bit at position >= 1)
+at_least_one { p[j] | j in 1..(mp - 1) };
+at_least_one { q[j] | j in 1..(mq - 1) };
+
+# 2. Symmetry breaking: p <= q (each unordered factor pair {p, q} found once)
+#    lt[j] is true iff p < q is already established at some bit position >= j
+not lt[mq];
+
+AND (j in mp..(mq - 1))
+    lt[j] <=> (lt[j + 1] or q[j]);
+
+AND (j in 0..(mp - 1))
+    (not lt[j + 1] and p[j]) => q[j];
+
+AND (j in 0..(mp - 1))
+    lt[j] <=> (lt[j + 1] or (not p[j] and q[j]));
+
+# 3. Partial products pp[i, j] = p[i] AND q[j]
+#    Any bit position i + j >= m must be 0 since p * q = N < 2^m
+AND (i in 0..(mp - 1), j in 0..(mq - 1) where i + j >= m)
+    not (p[i] and q[j]);
+
+AND (i in 0..(mp - 1), j in 0..(mq - 1) where i + j < m)
+    pp[i, j] <=> (p[i] and q[j]);
+
+# 4. Shift-and-add binary multiplier: accumulate rows i = 0 .. mp - 1
+#    Row 0: s[0, k] = pp[0, k] for k < mq, and 0 for k >= mq
+AND (k in 0..(mq - 1))
+    s[0, k] <=> pp[0, k];
+
+AND (k in mq..(m - 1))
+    not s[0, k];
+
+#    Row i (1 <= i < mp): s[i] = s[i - 1] + (pp[i, *] << i)
+AND (i in 1..(mp - 1), k in 0..(i - 1))
+    s[i, k] <=> s[i - 1, k];
+
+AND (i in 1..(mp - 1))
+    not c[i, i];
+
+AND (i in 1..(mp - 1), k in i..(m - 1))
+    s[i, k] <=> (s[i - 1, k] xor pp[i, k - i] xor c[i, k]);
+
+AND (i in 1..(mp - 1), k in i..(m - 1))
+    c[i, k + 1] <=> ((s[i - 1, k] and pp[i, k - i]) or (c[i, k] and (s[i - 1, k] or pp[i, k - i])));
+
+#    No carry overflow out of bit m - 1
+AND (i in 1..(mp - 1))
+    not c[i, m];
+
+# 5. Match final product s[mp - 1, k] against binary(N) (LSB k is nb[m - k])
+AND (k in 0..(m - 1) where nb[m - k] == 1)
+    s[mp - 1, k];
+
+AND (k in 0..(m - 1) where nb[m - k] == 0)
+    not s[mp - 1, k];

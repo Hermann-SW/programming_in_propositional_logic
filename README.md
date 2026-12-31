@@ -119,6 +119,11 @@ python3 sat_solve.py examples/independent_set_count.sat -i examples/graphs/C4.do
 
 # 5.2.1 Subset Sum (all subsets of [3, 5, 7, 11, 2] summing to 15)
 python3 sat_solve.py examples/subset_sum.sat -i examples/graphs/subset_sum_ex.json --all
+
+# Integer Factorization (N passed directly as integer; uses PARI/GP-style binary(N))
+python3 sat_solve.py examples/factorize.sat -P N=143 --decode-bits
+python3 sat_solve.py examples/factorize.sat -P N=60 --all --decode-bits -q
+python3 sat_solve.py examples/factorize.sat -P N=97   # prime -> UNSAT
 ```
 
 ### Export DIMACS CNF or CPLEX LP
@@ -138,7 +143,7 @@ python3 sat_solve.py examples/planarity.sat -i examples/graphs/K4.gw --no-solve 
 | Chapter 2 Aggregates | `at_most_one { ... }`, `at_least_one { ... }`, `exactly_one { ... }`, `none { ... }`, `all { ... }` |
 | Graph Built-ins | `V`, `E`, `A`, `N(v)`, `N_in(v)`, `N_out(v)`, `inc(v)`, `adj_edges(e)`, `triangles`, `cycles(L)` |
 | Edge/Arc Patterns | `{u, v} in E`, `{u, v} as e in E`, `(u, v) in A`, `(u, v) as a in A` |
-| Set & Math Ops | `a..b`, `\|S\|`, `S1 union S2`, `S1 intersect S2`, `S1 \ S2`, `min`, `max`, `abs`, `bitlen(K)`, `ceil_log2(x)`, `bit(x, j)` |
+| Set & Math Ops | `a..b`, `\|S\|`, `S1 union S2`, `S1 intersect S2`, `S1 \ S2`, `min`, `max`, `abs`, `bitlen(K)`, `ceil_log2(x)`, `bit(x, j)`, `binary(x)` |
 
 ## Antigravity IDE / VS Code Syntax Highlighting
 
