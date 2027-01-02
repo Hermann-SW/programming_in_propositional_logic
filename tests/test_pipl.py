@@ -180,32 +180,34 @@ class TestChapter4And5Reductions(unittest.TestCase):
             q = sum(1 << int(k[2:-1]) for k, v in sol.items() if v and k.startswith("q["))
             return p, q
 
-        # Primes (and 1) must be UNSAT
-        for prime in (1, 2, 3, 13, 97):
-            with self.subTest(prime=prime):
-                _, res, _ = _run("factorize.sat", params={"N": prime})
-                self.assertEqual(res.status, "UNSAT")
+        for sat_file in ("factorize.sat", "factorize_highlevel.sat"):
+            # Primes (and 1) must be UNSAT
+            for prime in (1, 2, 3, 13, 97):
+                with self.subTest(sat=sat_file, prime=prime):
+                    _, res, _ = _run(sat_file, params={"N": prime})
+                    self.assertEqual(res.status, "UNSAT")
 
-        # Composites: verify single and all factorizations
-        expected = {
-            4: {(2, 2)},
-            9: {(3, 3)},
-            12: {(2, 6), (3, 4)},
-            15: {(3, 5)},
-            60: {(2, 30), (3, 20), (4, 15), (5, 12), (6, 10)},
-            143: {(11, 13)},
-            10403: {(101, 103)},
-        }
-        for n, pairs in expected.items():
-            with self.subTest(N=n):
-                _, res, _ = _run("factorize.sat", params={"N": n}, all_solutions=True)
-                self.assertEqual(res.status, "SAT")
-                got = {decode_pq(s) for s in res.solutions}
-                self.assertEqual(got, pairs)
-                for p, q in got:
-                    self.assertEqual(p * q, n)
-                    self.assertGreaterEqual(p, 2)
-                    self.assertLessEqual(p, q)
+            # Composites: verify single and all factorizations
+            expected = {
+                4: {(2, 2)},
+                9: {(3, 3)},
+                12: {(2, 6), (3, 4)},
+                15: {(3, 5)},
+                25: {(5, 5)},
+                60: {(2, 30), (3, 20), (4, 15), (5, 12), (6, 10)},
+                143: {(11, 13)},
+                10403: {(101, 103)},
+            }
+            for n, pairs in expected.items():
+                with self.subTest(sat=sat_file, N=n):
+                    _, res, _ = _run(sat_file, params={"N": n}, all_solutions=True)
+                    self.assertEqual(res.status, "SAT")
+                    got = {decode_pq(s) for s in res.solutions}
+                    self.assertEqual(got, pairs)
+                    for p, q in got:
+                        self.assertEqual(p * q, n)
+                        self.assertGreaterEqual(p, 2)
+                        self.assertLessEqual(p, q)
 
 
 class TestChapter8EncodingsAndSolvers(unittest.TestCase):

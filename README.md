@@ -122,8 +122,8 @@ python3 sat_solve.py examples/subset_sum.sat -i examples/graphs/subset_sum_ex.js
 
 # Integer Factorization (N passed directly as integer; uses PARI/GP-style binary(N))
 python3 sat_solve.py examples/factorize.sat -P N=143 --decode-bits
-python3 sat_solve.py examples/factorize.sat -P N=60 --all --decode-bits -q
-python3 sat_solve.py examples/factorize.sat -P N=97   # prime -> UNSAT
+python3 sat_solve.py examples/factorize_highlevel.sat -P N=60 --all --decode-bits -q
+python3 sat_solve.py examples/factorize_highlevel.sat -P N=97   # prime -> UNSAT
 ```
 
 ### Export DIMACS CNF or CPLEX LP
